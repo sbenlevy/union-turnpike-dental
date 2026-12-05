@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Union Tpke Dental — Secure Document</title>
+<style>body{font-family:system-ui,sans-serif;max-width:34rem;margin:2rem auto;padding:0 1rem}label,input,button{display:block;width:100%;margin:.6rem 0;font-size:1.05rem}button{padding:.75rem}#status{min-height:1.5em}pre{white-space:pre-wrap;background:#f4f4f4;padding:1rem;border-radius:.5rem}</style>
+</head><body>
+<h1>Union Tpke Dental sent you a document</h1>
+<p>Enter your date of birth to open it. The document is decrypted <strong>on your device</strong> — the key is in this link itself and is never sent to a server.</p>
+<label>Date of birth <input id="dob" type="date" required></label>
+<button id="open" type="button">Open my document</button>
+<p id="status" role="status"></p>
+<pre id="out" hidden></pre>
+<script>
+const DATA = {"deliveryId":"aa8c15ae-1675-462b-9b48-ca3ebabb12e0","salt":"de452680babaecec29cae29ba7184d87","dobHash":"7777c264de669797081d65d2fac527f93bf377cde28583002ad61fbd9e3a6eea","sha":"a5bd4f485f9c3a461e5cfc9210537ae3a32e29b3a64a46fb4ca2f57705886016","iv":"MRsHcdh4e2UkNvLE","ct":"3bUoBSD1MRf8iGfazaSv5aRQQhi1khD-JpNFIUHbxMI078aIK2JKcHeDBfykmFZfp9MsEJnpv7ysNYzjAKzTvNNI7w0yL0uLmcMt_WUxSfvN7FTHKeQk9XAT_RonwW_frE8vv45biJ4RRBFPHqb9n4XgBCBgeExCPANlnvUy8fYRlesVOzWRZ-wrnLtuVLZDY8_dgwn7dp8VWpqxspVnfgWfJPfp1H5mSuoDvAH-R4KNMIQMb8sqvI6YttW1Q21rSDMM4Pz5aZEZIevsmpWSpQYhptk5cLoBfYSR2_zmwpCFAQNAPuPTE3CNOSMA65fNp6i1_XSTkdof3zwltz-e_YNsiIS37pu03k6__PNOjfwYdFC1rx6NTotdmmCdjIzwDxINGm4Uiu10kf938yltEuEF","filename":"Test-Document.txt"};
+const subtle = crypto.subtle, enc = new TextEncoder();
+function b64u(s){const b=s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=');const bin=atob(b);const o=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)o[i]=bin.charCodeAt(i);return o;}
+async function shaHex(bytes){const d=await subtle.digest('SHA-256',bytes);return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+document.getElementById('open').addEventListener('click', async () => {
+  const status=document.getElementById('status');
+  const dob=document.getElementById('dob').value;
+  const keyStr=new URLSearchParams(location.hash.replace(/^#/,'')).get('k');
+  try{
+    if(!dob||!keyStr) throw 0;
+    const dobHash=await shaHex(enc.encode(DATA.salt+':'+dob));
+    if(dobHash!==DATA.dobHash) throw 0;
+    status.textContent='Decrypting on your device…';
+    const key=await subtle.importKey('raw',b64u(keyStr),{name:'AES-GCM'},false,['decrypt']);
+    const pt=new Uint8Array(await subtle.decrypt({name:'AES-GCM',iv:b64u(DATA.iv)},key,b64u(DATA.ct)));
+    if(await shaHex(pt)!==DATA.sha) throw 0;
+    const text=new TextDecoder().decode(pt);
+    const out=document.getElementById('out'); out.textContent=text; out.hidden=false;
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([pt],{type:'text/plain'})); a.download=DATA.filename; a.textContent='Download the document file'; a.style.display='block'; a.style.marginTop='1rem';
+    document.body.appendChild(a);
+    status.textContent='Opened successfully — decrypted on your device.';
+  }catch(e){ status.textContent='We could not open this document. Please check your date of birth, or ask the office for a new link.'; }
+});
+</script></body></html>
