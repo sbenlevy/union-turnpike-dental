@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Union Tpke Dental — Secure Document</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }
+  label, input, button { display: block; width: 100%; margin: .5rem 0; font-size: 1.05rem; }
+  button { padding: .7rem; }
+  #status { min-height: 1.5em; }
+</style>
+</head>
+<body>
+<h1>Union Tpke Dental sent you a document</h1>
+<p>To open it, enter your date of birth. The document is decrypted
+   <strong>on your device</strong> — the key is in this link itself and
+   is never sent to a server.</p>
+<!-- deliveryId: ?id= query. Key: #k= fragment only (never sent to a
+     server). See portal/ for the unified entry page. -->
+<label>Date of birth
+  <input id="dob" type="date" required>
+</label>
+<button id="download" type="button">Download my document</button>
+<p id="status" role="status"></p>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
