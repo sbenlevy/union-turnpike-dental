@@ -5,23 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Union Tpke Dental — Secure Document Upload</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
-  .poc { background: #fff3cd; border: 1px solid #e0a800; border-radius: 8px; padding: .6rem .9rem; font-size: .9rem; }
+  :root { --ink:#173042; --teal:#0a6b74; --blue:#1a5fb4; --violet:#5b3cc4; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; color: var(--ink);
+         background: linear-gradient(180deg, #dff1f5 0%, #e8eefb 55%, #f3eefc 100%) fixed;
+         margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+  h1 { background: linear-gradient(120deg, #0a6b74, #1a5fb4 55%, #5b3cc4);
+       color: #fff; padding: 1rem 1.2rem; border-radius: 16px;
+       box-shadow: 0 6px 20px rgba(23,48,66,.25); margin: .2rem 0 1.2rem; }
+  button { background: linear-gradient(120deg, #0a6b74, #1a5fb4 55%, #5b3cc4);
+           color: #fff; border: 0; border-radius: 12px; cursor: pointer;
+           box-shadow: 0 3px 10px rgba(23,48,66,.18); }
+  button:disabled { opacity: .5; }
+  input, select, textarea { border: 1px solid #9db8cc; border-radius: 10px; background: #fff; color: var(--ink); }
+
+  body { max-width: 34rem; }
+  h1 { font-size: 1.55rem; line-height: 1.25; }
+  .poc { background: #dff3f2; border: 1px solid #0a6b74; border-radius: 12px; padding: .6rem .9rem; font-size: .9rem; }
   label { display: block; margin: 1rem 0 .3rem; font-weight: 600; }
-  input[type=text], input[type=date], input[type=file], select { width: 100%; box-sizing: border-box; padding: .5rem; font-size: 1rem; }
+  input[type=text], input[type=date], input[type=file], select { width: 100%; padding: .55rem; font-size: 1rem; }
   label.check { font-weight: 400; display: flex; gap: .5rem; align-items: center; }
   label.check input { width: auto; }
-  button { margin-top: 1.2rem; padding: .7rem 1.2rem; font-size: 1rem; border: 0; border-radius: 8px; background: #0b5fa5; color: #fff; cursor: pointer; }
-  button:disabled { opacity: .5; }
-  button.secondary { background: #e8e8e8; color: #1a1a1a; }
-  fieldset { border: 1px solid #bbb; border-radius: 8px; margin-top: 1.2rem; padding: .4rem 1rem 1rem; }
-  legend { font-weight: 700; padding: 0 .4rem; }
+  button { margin-top: 1.2rem; padding: .7rem 1.2rem; font-size: 1rem; font-weight: 700; }
+  button.secondary { background: #e3ecf7; color: #173042; box-shadow: none; }
+  fieldset { background: #f4fafd; border: 1px solid #bcd8ea; border-top: 5px solid #1a5fb4; border-radius: 14px; margin-top: 1.2rem; padding: .4rem 1rem 1rem; }
+  legend { font-weight: 700; padding: 0 .4rem; color: #0a5c66; }
   #status { margin-top: 1rem; white-space: pre-wrap; font-size: .92rem; }
   .ok { color: #146c2e; } .err { color: #b3261e; }
   code { word-break: break-all; }
-  #ins-review { background: #f4f8f5; border: 1px solid #146c2e; border-radius: 8px; padding: .6rem 1rem; margin-top: 1rem; white-space: pre-wrap; }
-  .hint { font-size: .9rem; font-weight: 400; color: #444; }
-  .gate { border: 1px solid #bbb; border-radius: 8px; margin-top: 1.2rem; padding: .4rem 1rem 1rem; }
+  #ins-review { background: #eafaf0; border: 1px solid #146c2e; border-radius: 12px; padding: .6rem 1rem; margin-top: 1rem; white-space: pre-wrap; }
+  .hint { font-size: .9rem; font-weight: 400; color: #44586a; }
+  .gate { background: #f1edfd; border: 1px solid #b7a6f0; border-top: 5px solid #5b3cc4; border-radius: 14px; margin-top: 1.2rem; padding: .4rem 1rem 1rem; }
   .gate button { margin-top: .4rem; margin-right: .6rem; }
 </style>
 </head>
