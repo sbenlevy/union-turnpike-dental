@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Union Tpke Dental — Secure Portal</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
+  label, input, button, textarea { display: block; width: 100%; margin: .5rem 0; font-size: 1.05rem; }
+  button { padding: .7rem; }
+  textarea { min-height: 7rem; }
+  section { border-top: 1px solid #ccc; margin-top: 1.5rem; padding-top: 1rem; }
+  #status, .item-status { min-height: 1.5em; }
+  .doc { margin: .8rem 0; }
+</style>
+</head>
+<body>
+<h1>Union Tpke Dental — your secure portal</h1>
+<p>Everything on this page is encrypted. To open it, enter your date of
+   birth. Documents and messages are decrypted <strong>on your
+   device</strong> — the key is in this link itself and is never sent
+   to a server.</p>
+<!-- The portal id comes from ?pid= in the query string. The decryption
+     key comes from #k= in the URL fragment: browsers do not include
+     the fragment in HTTP requests, so no server ever sees it. -->
+<div id="gate">
+  <label>Date of birth
+    <input id="dob" type="date" required>
+  </label>
+  <button id="open" type="button">Open my portal</button>
+  <p id="status" role="status"></p>
+</div>
+
+<section id="sec-message" hidden>
+  <h2>Message from the office</h2>
+  <p id="office-message" style="white-space:pre-wrap"></p>
+</section>
+
+<section id="sec-downloads" hidden>
+  <h2>Documents for you</h2>
+  <div id="downloads"></div>
+</section>
+
+<section id="sec-requests" hidden>
+  <h2>Documents the office asked you for</h2>
+  <div id="requests"></div>
+</section>
+
+<section id="sec-reply" hidden>
+  <h2>Send a secure message to the office</h2>
+  <label>Your message
+    <textarea id="reply-text"></textarea>
+  </label>
+  <button id="reply-send" type="button">Send message securely</button>
+  <p id="reply-status" role="status"></p>
+</section>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
