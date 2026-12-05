@@ -5,13 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Union Tpke Dental — Secure Portal</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
+  :root { --ink:#173042; --teal:#0a6b74; --blue:#1a5fb4; --violet:#5b3cc4; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; color: var(--ink);
+         background: linear-gradient(180deg, #dff1f5 0%, #e8eefb 55%, #f3eefc 100%) fixed;
+         margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+  h1 { background: linear-gradient(120deg, #0a6b74, #1a5fb4 55%, #5b3cc4);
+       color: #fff; padding: 1rem 1.2rem; border-radius: 16px;
+       box-shadow: 0 6px 20px rgba(23,48,66,.25); margin: .2rem 0 1.2rem; }
+  button { background: linear-gradient(120deg, #0a6b74, #1a5fb4 55%, #5b3cc4);
+           color: #fff; border: 0; border-radius: 12px; cursor: pointer;
+           box-shadow: 0 3px 10px rgba(23,48,66,.18); }
+  button:disabled { opacity: .5; }
+  input, select, textarea { border: 1px solid #9db8cc; border-radius: 10px; background: #fff; color: var(--ink); }
+
+  body { max-width: 36rem; }
+  h1 { font-size: 1.55rem; line-height: 1.25; }
   label, input, button, textarea { display: block; width: 100%; margin: .5rem 0; font-size: 1.05rem; }
-  button { padding: .7rem; }
+  input, textarea { padding: .65rem; }
+  button { padding: .75rem; font-weight: 700; }
   textarea { min-height: 7rem; }
-  section { border-top: 1px solid #ccc; margin-top: 1.5rem; padding-top: 1rem; }
-  #status, .item-status { min-height: 1.5em; }
-  .doc { margin: .8rem 0; }
+  #gate { background: #fff; border: 1px solid #cfe0ee; border-radius: 16px;
+          padding: 1rem 1.1rem; box-shadow: 0 4px 18px rgba(23,48,66,.10); }
+  section { background: #fff; border: 1px solid #cfe0ee; border-radius: 16px;
+            margin-top: 1.5rem; padding: 1rem 1.1rem;
+            box-shadow: 0 4px 18px rgba(23,48,66,.10); }
+  #sec-message  { border-top: 6px solid #0a6b74; background: #f0faf8; }
+  #sec-downloads{ border-top: 6px solid #1a5fb4; background: #f0f6fe; }
+  #sec-requests { border-top: 6px solid #5b3cc4; background: #f6f2fe; }
+  #sec-reply    { border-top: 6px solid #b45309; background: #fdf8ec; }
+  section h2 { margin-top: .2rem; color: #14507a; }
+  #status, .item-status { min-height: 1.5em; font-weight: 600; color: #0a5c66; }
+  .doc { margin: .8rem 0; background: #fff; border: 1px solid #cfe0ee;
+         border-radius: 12px; padding: .7rem .9rem; }
 </style>
 </head>
 <body>
