@@ -7,7 +7,7 @@
 <style>
   :root { --ink:#173042; --teal:#0a6b74; --blue:#1a5fb4; --violet:#5b3cc4; }
   * { box-sizing: border-box; }
-  body { font-family: system-ui, sans-serif; color: var(--ink);
+  body { font-family: system-ui, sans-serif; font-size: 18px; color: var(--ink);
          background: linear-gradient(180deg, #dff1f5 0%, #e8eefb 55%, #f3eefc 100%) fixed;
          margin: 0 auto; padding: 1.2rem 1rem 3rem; }
   h1 { background: linear-gradient(120deg, #0a6b74, #1a5fb4 55%, #5b3cc4);
@@ -18,11 +18,12 @@
            box-shadow: 0 3px 10px rgba(23,48,66,.18); }
   button:disabled { opacity: .5; }
   input, select, textarea { border: 1px solid #9db8cc; border-radius: 10px; background: #fff; color: var(--ink); }
+  input:not([type=checkbox]):not([type=radio]), select, textarea, button { min-height: 48px; }
 
   body { max-width: 36rem; }
   h1 { font-size: 1.55rem; line-height: 1.25; }
   label, input, button, textarea { display: block; width: 100%; margin: .5rem 0; font-size: 1.05rem; }
-  input, textarea { padding: .65rem; }
+  input, textarea { padding: .7rem; }
   button { padding: .75rem; font-weight: 700; }
   textarea { min-height: 7rem; }
   #gate { background: #fff; border: 1px solid #cfe0ee; border-radius: 16px;
